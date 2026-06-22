@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бейімбет Майлин — Қазақ Әдебиетінің Ұлы Тұлғасы</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1209;
+    --parchment: #f5efe3;
+    --gold: #c49a2b;
+    --deep-red: #7a1f1f;
+    --warm-gray: #8a7d6b;
+    --light-line: #ddd3be;
+    --card-bg: #fdf8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 59px,
+      var(--light-line) 59px,
+      var(--light-line) 60px
+    );
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--deep-red);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.6em;
+  }
+
+  .hero-dates {
+    font-size: 13px;
+    color: var(--warm-gray);
+    letter-spacing: 3px;
+    margin-bottom: 36px;
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: #3d3428;
+    max-width: 420px;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hero-image-col {
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .hero-image-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.75;
+    filter: sepia(30%) contrast(1.1);
+    mix-blend-mode: luminosity;
+  }
+
+  .hero-image-col::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--deep-red) 0%, #1a1209 60%);
+    opacity: 0.35;
+  }
+
+  .hero-image-col .image-caption {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+    z-index: 2;
+    color: #f5efe3;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ── NAV STRIP ── */
+  .nav-strip {
+    background: var(--ink);
+    padding: 0 80px;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-strip a {
+    color: var(--light-line);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 28px;
+    transition: color 0.2s, background 0.2s;
+    font-weight: 500;
+  }
+
+  .nav-strip a:hover {
+    color: var(--gold);
+    background: rgba(196,154,43,0.08);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 96px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    line-height: 1.15;
+    margin-bottom: 48px;
+    color: var(--ink);
+  }
+
+  .divider {
+    width: 64px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 48px;
+  }
+
+  /* ── BIOGRAPHY GRID ── */
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 72px;
+    align-items: start;
+  }
+
+  .bio-block p {
+    font-size: 15.5px;
+    color: #3a3028;
+    margin-bottom: 16px;
+  }
+
+  .timeline {
+    border-left: 1px solid var(--light-line);
+    padding-left: 28px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .timeline-year {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .timeline-text {
+    font-size: 14.5px;
+    color: #3a3028;
+    line-height: 1.6;
+  }
+
+  /* ── WORKS ── */
+  .works-section {
+    background: var(--ink);
+    padding: 96px 0;
+  }
+
+  .works-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 80px;
+  }
+
+  .works-inner .section-label { color: var(--gold); }
+
+  .works-inner .section-title { color: var(--parchment); }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 0;
+  }
+
+  .work-card {
+    background: #251e14;
+    padding: 36px 32px;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .work-card:hover {
+    background: #2f271a;
+  }
+
+  .work-card-genre {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .work-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--parchment);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .work-card-desc {
+    font-size: 13.5px;
+    color: #a09070;
+    line-height: 1.65;
+  }
+
+  /* ── PHOTO GALLERY ── */
+  .gallery-section {
+    padding: 96px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 340px;
+    gap: 4px;
+  }
+
+  .photo-item {
+    overflow: hidden;
+    position: relative;
+    background: #2a2218;
+  }
+
+  .photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(20%) contrast(1.05);
+    transition: transform 0.5s ease;
+  }
+
+  .photo-item:hover img {
+    transform: scale(1.04);
+  }
+
+  .photo-item .photo-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(26,18,9,0.85));
+    color: #e8dcc8;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    padding: 24px 16px 14px;
+  }
+
+  /* ── FACTS ── */
+  .facts-section {
+    background: #2a1f12;
+    padding: 80px 0;
+  }
+
+  .facts-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 80px;
+  }
+
+  .facts-inner .section-label { color: var(--gold); }
+  .facts-inner .section-title { color: var(--parchment); }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .fact-card {
+    background: #1e160d;
+    padding: 40px 32px;
+  }
+
+  .fact-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .fact-label {
+    font-size: 13px;
+    color: #a09070;
+    line-height: 1.5;
+  }
+
+  /* ── CONTRIBUTION ── */
+  .contribution-section {
+    padding: 96px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .contribution-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contrib-text p {
+    font-size: 15.5px;
+    color: #3a3028;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+
+  .contrib-quote {
+    border-left: 3px solid var(--gold);
+    padding: 24px 32px;
+    background: var(--card-bg);
+    margin-top: 40px;
+  }
+
+  .contrib-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .contrib-quote cite {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .interesting-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .int-fact {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    background: var(--card-bg);
+    border-top: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .int-fact:hover {
+    border-top-color: var(--gold);
+  }
+
+  .int-fact-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    width: 44px;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .int-fact-text {
+    font-size: 14px;
+    color: #3a3028;
+    line-height: 1.65;
+  }
+
+  .int-fact-text strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 48px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--parchment);
+  }
+
+  footer .footer-note {
+    font-size: 12px;
+    color: var(--warm-gray);
+    letter-spacing: 1px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image-col { height: 360px; }
+    .hero-text { padding: 60px 32px; }
+    .nav-strip { padding: 0 16px; overflow-x: auto; }
+    .section, .gallery-section, .contribution-section { padding: 64px 32px; }
+    .works-inner, .facts-inner { padding: 0 32px; }
+    .works-grid, .facts-grid { grid-template-columns: 1fr; }
+    .bio-grid, .contribution-cols { grid-template-columns: 1fr; gap: 40px; }
+    .photo-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .photo-item { height: 240px; }
+    footer { flex-direction: column; gap: 16px; padding: 40px 32px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Қазақ әдебиетінің классигі</div>
+    <h1 class="hero-name">
+      Бейімбет
+      <span>Жармағамбетұлы</span>
+      Майлин
+    </h1>
+    <div class="hero-dates">1894 · 15 қараша &nbsp;—&nbsp; 1938 · 26 ақпан</div>
+    <p class="hero-desc">
+      «Маңдайына түскен шашын сұқ саусағына орай ширата отырып, жазудан бас алмайтын еді»
+    </p>
+  </div>
+  <div class="hero-image-col">
+    <img
+      src="bei.jpg"
+      alt="Бейімбет Майлин"
+      onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Beimbet_Mailin_%281894-1938%29.jpg/400px-Beimbet_Mailin_%281894-1938%29.jpg'"
+    />
+    <div class="image-caption">Жазушы, ақын, драматург</div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav-strip">
+  <a href="#bio">Өмірбаяны</a>
+  <a href="#works">Шығармашылығы</a>
+  <a href="#photos">Фотолар</a>
+  <a href="#contribution">Қосқан үлесі</a>
+  <a href="#facts">Қызықты деректер</a>
+</nav>
+
+<!-- BIOGRAPHY -->
+<section id="bio">
+  <div class="section">
+    <div class="section-label">Өмірбаяны</div>
+    <h2 class="section-title">Өмір жолы</h2>
+    <div class="divider"></div>
+
+    <div class="bio-grid">
+      <div class="bio-block">
+        <p>
+          Бейімбет Жармағамбетұлы Майлин <strong>1894 жылы 15 қарашада</strong> Қостанай облысы, Таран ауданы, Ақтөбе деген жерде кедей шаруаның отбасында дүниеге келген.
+        </p>
+        <p>
+          Бір жасқа толмай әкесінен, алты жасында анасынан айрылып, жетім қалады. Жетімдіктің ауыртпалығын сезінген бала алғаш ауыл молдасынан сауат ашты, содан байларға жалданып жұмыс істеді.
+        </p>
+        <p>
+          <strong>1911–1915 жылдар аралығында</strong> Троицк қаласындағы «Уәзифа» медресесінде, Қостанайдағы орысша-қазақша мектепте және Уфадағы «Медресе Ғалияда» білімін жалғастырды. Осы оқу орындарында болашақ жазушының дүниетанымы қалыптасты.
+        </p>
+        <p>
+          1916–1919 жылдары мұғалім болып жұмыс істей отырып, жазушылықпен шұғылдана бастады. «Қазақ», «Ауыл» газеттері мен «Айқап», «Садақ» журналдарына жаза бастады.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1894</div>
+          <div class="timeline-text">Қостанай облысы, Ақтөбе ауылында дүниеге келді</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1911–1915</div>
+          <div class="timeline-text">Троицк, Қостанай, Уфа қалаларында білім алды</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1914</div>
+          <div class="timeline-text">«Думалар» атты алғашқы өлеңі «Айқап» журналында жарияланды</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1916–1919</div>
+          <div class="timeline-text">Мұғалімдік жұмыс, белсенді жазушылық қызмет</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1922–1928</div>
+          <div class="timeline-text">«Еңбекші қазақ» (қазіргі «Егемен Қазақстан») газетінде қызмет</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1928–1932</div>
+          <div class="timeline-text">Қазақтың пролетар жазушылары ассоциациясын (ҚазАПП) ұйымдастырды</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1933–1936</div>
+          <div class="timeline-text">Төрт томдық шығармалар жинағы жарық көрді</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1937</div>
+          <div class="timeline-text">Сталиндік репрессияға ұшырап тұтқынға алынды</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1938</div>
+          <div class="timeline-text">26 ақпанда Алматыда нақақ атылды. 1957 жылы ақталды</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works" class="works-section">
+  <div class="works-inner">
+    <div class="section-label">Шығармашылығы</div>
+    <h2 class="section-title" style="margin-bottom:56px;">Әдеби мұра</h2>
+
+    <div class="works-grid">
+      <div class="work-card">
+        <div class="work-card-genre">Проза · Повесть</div>
+        <div class="work-card-title">«Шұғаның белгісі»</div>
+        <div class="work-card-desc">Қазақ қыздарының тағдырын, дәстүр мен заман талабы арасындағы қайшылықты суреттейтін, қазақ прозасының классикалық туындысы.</div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-genre">Проза · Хикаят</div>
+        <div class="work-card-title">«Раушан — коммунист»</div>
+        <div class="work-card-desc">Жаңа заман аясында жаңа санаға ие болған қазақ әйелінің образы. Қазақ кедейлерінің жаңа өмірге деген ұмтылысы.</div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-genre">Роман</div>
+        <div class="work-card-title">«Азамат Азаматыч»</div>
+        <div class="work-card-desc">Қазақ прозасының алғашқы романдарының бірі. Ауыл өмірінің жаңа тұрмысқа көшу үдерісін тереңнен суреттейді.</div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-genre">Поэзия · Циклдер</div>
+        <div class="work-card-title">«Мырқымбай» топтамасы</div>
+        <div class="work-card-desc">Кеңес дәуіріндегі қазақ кедейінің типтік бейнесін ашатын поэзиялық шедевр. «Мырқымбай» образы — жалпы адами мінезді суреттейтін жиынтық бейне.</div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-genre">Драматургия</div>
+        <div class="work-card-title">«Майдан», «Неке қияр»</div>
+        <div class="work-card-desc">Қазақ театрының дамуына зор үлес қосқан пьесалар. «Талтаңбайдың тәртібі», «Шаншар молда», «Қызыл ту» — сахнада сәтті қойылды.</div>
+      </div>
+      <div class="work-card">
+        <div class="work-card-genre">Оқулықтар · Публицистика</div>
+        <div class="work-card-title">Сауаттылық кітаптары</div>
+        <div class="work-card-desc">1929–1936 жж. халықтың сауаттылығын арттыру мақсатында бірнеше оқулық жазды. Ғабит Мүсіреповпен бірлесіп «Сауатсыздарға арналған әліппені» шығарды.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos">
+  <div class="gallery-section">
+    <div class="section-label">Фотогалерея</div>
+    <h2 class="section-title">Бейімбет Майлин</h2>
+    <div class="divider"></div>
+    <div class="photo-grid">
+      <div class="photo-item">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Beimbet_Mailin.jpg/800px-Beimbet_Mailin.jpg"
+          alt="Бейімбет Майлин — портрет"
+          onerror="this.style.display='none'"
+        />
+        <div class="photo-label">Бейімбет Майлин — жазушы, ақын, драматург</div>
+      </div>
+      <div class="photo-item" style="background: linear-gradient(135deg, #2a1f12, #1a1209); display:flex; align-items:center; justify-content:center; flex-direction:column; padding:32px; text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:48px; color:#c49a2b; line-height:1; margin-bottom:16px;">50+</div>
+        <div style="font-size:13px; color:#a09070; letter-spacing:1px; line-height:1.6;">тірісінде жарық<br>көрген жеке кітап</div>
+      </div>
+      <div class="photo-item" style="background: linear-gradient(135deg, #1e1408, #2a1f12); display:flex; align-items:center; justify-content:center; flex-direction:column; padding:32px; text-align:center;">
+        <div style="font-family:'Playfair Display',serif; font-size:40px; color:#c49a2b; line-height:1; margin-bottom:16px;">4 том</div>
+        <div style="font-size:13px; color:#a09070; letter-spacing:1px; line-height:1.6;">1933–1936 жж.<br>шығармалар жинағы</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section id="facts" class="facts-section">
+  <div class="facts-inner">
+    <div class="section-label">Қызықты деректер</div>
+    <h2 class="section-title" style="margin-bottom:48px;">Санмен айтқанда</h2>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <div class="fact-number">26</div>
+        <div class="fact-label">жасынан бастап баспасөзде редактор қызметін атқарды</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">15+</div>
+        <div class="fact-label">повесть жазды, қазақ прозасының алтын қорын толықтырды</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">1957</div>
+        <div class="fact-label">жылы Сталин өлімінен кейін ресми түрде ақталды</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-number">43</div>
+        <div class="fact-label">жасында нақақ атылды — жас та, бірақ мұрасы мәңгілік</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRIBUTION -->
+<section id="contribution">
+  <div class="contribution-section">
+    <div class="section-label">Қазақ қоғамына қосқан үлесі</div>
+    <h2 class="section-title">Тарихтағы орны</h2>
+    <div class="divider"></div>
+
+    <div class="contribution-cols">
+      <div class="contrib-text">
+        <p>
+          Бейімбет Майлин — XX ғасырдағы қазақ әдебиетінің іргелі жанрларын — проза, поэзия, драматургия — қалыптастырған тұлға. Ол тек жазушы ғана емес, <strong>қоғамдық ойдың қозғаушысы</strong> болды.
+        </p>
+        <p>
+          Әйел теңдігі мәселесін қазақ әдебиетінде алғашқылардың бірі болып көтерді. Шығармаларында ескі салт пен жаңа заман арасындағы шиеленісті шынайы суреттеді.
+        </p>
+        <p>
+          Халықтың сауаттылығын арттыру жолында да зор еңбек сіңірді: бірнеше оқулық жазып, «Еңбекші қазақ» газетін (бүгінгі «Егемен Қазақстан») басқарды.
+        </p>
+        <p>
+          Оның шығармалары Мұхтар Әуезов сияқты ұлы суреткерлер тарапынан жоғары бағаланды. Бүгінде мектеп бағдарламасына енгізіліп, ұрпақтан ұрпаққа жалғасып келеді.
+        </p>
+
+        <div class="contrib-quote">
+          <blockquote>
+            «Бейімбет әңгімелерінің көп топтары революцияның ең алғашқы жылдарынан бастап, отызыншы жылдардың ортасына дейін совет дәуірінде қазақ ауылында болған өмірдің ұзақ шежіресі деуге болады»
+          </blockquote>
+          <cite>— Мұхтар Әуезов, академик-жазушы</cite>
+        </div>
+      </div>
+
+      <div class="interesting-facts">
+        <div class="int-fact">
+          <div class="int-fact-icon">✍️</div>
+          <div class="int-fact-text">
+            <strong>Шаршымайтын қалам</strong>
+            Замандастары: «Маңдайына түскен шашын саусағына орай ширата отырып, жазудан бас алмайтын еді» деп еске алды. Тірісінде 50-ден астам жеке кітабы жарық көрді.
+          </div>
+        </div>
+        <div class="int-fact">
+          <div class="int-fact-icon">🎬</div>
+          <div class="int-fact-text">
+            <strong>Амангелді туралы фильм</strong>
+            Мәскеуде Сталинмен кездесуден кейін Ғабит Мүсіреповпен бірге Торғай даласына барып, «Амангелді» фильміне сценарий жазды. Фильм аяқталған сол күні — 1937 жылы 6 қазанда тұтқынға алынды.
+          </div>
+        </div>
+        <div class="int-fact">
+          <div class="int-fact-icon">📰</div>
+          <div class="int-fact-text">
+            <strong>Баспасөз қайраткері</strong>
+            «Еңбекші қазақ» газетінде әдеби қызметкерден редакторлыққа дейін өсті. Қостанайда «Ауыл» газетін шығарды. Алаш идеясын да ашықтан ашық қолдады.
+          </div>
+        </div>
+        <div class="int-fact">
+          <div class="int-fact-icon">⚖️</div>
+          <div class="int-fact-text">
+            <strong>Байлыққа жол бермеді</strong>
+            Жұбайы мал, арба, жиһаз алып, хат жазғанда: «Мені саудагер деп ойлап жүрсің бе? Анау дүниенің бәрін тарат, сат!» деп жауап берген. Ар мен ізгіліктің иесі болды.
+          </div>
+        </div>
+        <div class="int-fact">
+          <div class="int-fact-icon">🏡</div>
+          <div class="int-fact-text">
+            <strong>Аты мәңгі қалды</strong>
+            Туған ауданы оның есімімен аталады. Алматыда мектеп, театр, көше оның атына берілген. Шығармалары бүгінде жас буынға оқытылады.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Бейімбет Майлин · 1894–1938</div>
+  <div class="footer-note">Қазақ әдебиетінің классигі · Халықтың жаршысы</div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Subtle fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.work-card, .fact-card, .int-fact, .timeline-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+/* ══════════════════════════════════════════════
+   Бейімбет Майлин — сайтының CSS стилі
+   Шрифттер: Playfair Display + IBM Plex Sans
+   Google Fonts сілтемесі:
+   https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap
+══════════════════════════════════════════════ */
+
+/* ── ТҮСТЕР (CSS айнымалылары) ── */
+:root {
+  --ink: #1a1209;          /* Негізгі қара (қою қоңыр-қара) */
+  --parchment: #f5efe3;    /* Фон (пергамент) */
+  --gold: #c49a2b;         /* Алтын — акцент түс */
+  --deep-red: #7a1f1f;     /* Қою қызыл */
+  --warm-gray: #8a7d6b;    /* Жылы сұр */
+  --light-line: #ddd3be;   /* Жеңіл сызықтар */
+  --card-bg: #fdf8f0;      /* Карточка фоны */
+}
+
+/* ── ЖАЛПЫ ТАЗАЛАУ ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ════════════════════════════════════════════
+   HERO (Басты бөлім)
+════════════════════════════════════════════ */
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Көлденең жол фондары */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 59px,
+    var(--light-line) 59px,
+    var(--light-line) 60px
+  );
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(52px, 6vw, 88px);
+  line-height: 1.05;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.hero-name span {
+  display: block;
+  color: var(--deep-red);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.6em;
+}
+
+.hero-dates {
+  font-size: 13px;
+  color: var(--warm-gray);
+  letter-spacing: 3px;
+  margin-bottom: 36px;
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+}
+
+.hero-desc {
+  font-size: 16px;
+  color: #3d3428;
+  max-width: 420px;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Hero суреті */
+.hero-image-col {
+  position: relative;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+.hero-image-col img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  filter: sepia(30%) contrast(1.1);
+  mix-blend-mode: luminosity;
+}
+
+.hero-image-col::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--deep-red) 0%, #1a1209 60%);
+  opacity: 0.35;
+}
+
+.hero-image-col .image-caption {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  z-index: 2;
+  color: #f5efe3;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ════════════════════════════════════════════
+   НАВИГАЦИЯ ЖОЛАҒЫ
+════════════════════════════════════════════ */
+
+.nav-strip {
+  background: var(--ink);
+  padding: 0 80px;
+  display: flex;
+  gap: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-strip a {
+  color: var(--light-line);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 18px 28px;
+  transition: color 0.2s, background 0.2s;
+  font-weight: 500;
+}
+
+.nav-strip a:hover {
+  color: var(--gold);
+  background: rgba(196, 154, 43, 0.08);
+}
+
+/* ════════════════════════════════════════════
+   СЕКЦИЯЛАРДЫҢ ЖАЛПЫ СТИЛІ
+════════════════════════════════════════════ */
+
+.section {
+  padding: 96px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+  line-height: 1.15;
+  margin-bottom: 48px;
+  color: var(--ink);
+}
+
+.divider {
+  width: 64px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 48px;
+}
+
+/* ════════════════════════════════════════════
+   ӨМІРБАЯНЫ СЕКЦИЯСЫ
+════════════════════════════════════════════ */
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 72px;
+  align-items: start;
+}
+
+.bio-block p {
+  font-size: 15.5px;
+  color: #3a3028;
+  margin-bottom: 16px;
+}
+
+/* Тайм-лайн */
+.timeline {
+  border-left: 1px solid var(--light-line);
+  padding-left: 28px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.timeline-year {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.timeline-text {
+  font-size: 14.5px;
+  color: #3a3028;
+  line-height: 1.6;
+}
+
+/* ════════════════════════════════════════════
+   ШЫҒАРМАШЫЛЫҚ СЕКЦИЯСЫ
+════════════════════════════════════════════ */
+
+.works-section {
+  background: var(--ink);
+  padding: 96px 0;
+}
+
+.works-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.works-inner .section-label { color: var(--gold); }
+.works-inner .section-title { color: var(--parchment); }
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 0;
+}
+
+.work-card {
+  background: #251e14;
+  padding: 36px 32px;
+  transition: background 0.25s;
+  cursor: default;
+}
+
+.work-card:hover {
+  background: #2f271a;
+}
+
+.work-card-genre {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.work-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--parchment);
+  margin-bottom: 12px;
+  font-style: italic;
+}
+
+.work-card-desc {
+  font-size: 13.5px;
+  color: #a09070;
+  line-height: 1.65;
+}
+
+/* ════════════════════════════════════════════
+   ФОТОГАЛЕРЕЯ СЕКЦИЯСЫ
+════════════════════════════════════════════ */
+
+.gallery-section {
+  padding: 96px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 340px;
+  gap: 4px;
+}
+
+.photo-item {
+  overflow: hidden;
+  position: relative;
+  background: #2a2218;
+}
+
+.photo-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(20%) contrast(1.05);
+  transition: transform 0.5s ease;
+}
+
+.photo-item:hover img {
+  transform: scale(1.04);
+}
+
+.photo-item .photo-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(26, 18, 9, 0.85));
+  color: #e8dcc8;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  padding: 24px 16px 14px;
+}
+
+/* ════════════════════════════════════════════
+   САНМЕН АЙТҚАНДА (FACTS) СЕКЦИЯСЫ
+════════════════════════════════════════════ */
+
+.facts-section {
+  background: #2a1f12;
+  padding: 80px 0;
+}
+
+.facts-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.facts-inner .section-label { color: var(--gold); }
+.facts-inner .section-title { color: var(--parchment); }
+
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.fact-card {
+  background: #1e160d;
+  padding: 40px 32px;
+}
+
+.fact-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.fact-label {
+  font-size: 13px;
+  color: #a09070;
+  line-height: 1.5;
+}
+
+/* ════════════════════════════════════════════
+   ҚОСҚАН ҮЛЕСІ СЕКЦИЯСЫ
+════════════════════════════════════════════ */
+
+.contribution-section {
+  padding: 96px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contribution-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contrib-text p {
+  font-size: 15.5px;
+  color: #3a3028;
+  margin-bottom: 20px;
+  line-height: 1.8;
+}
+
+/* Дәйексөз блогы */
+.contrib-quote {
+  border-left: 3px solid var(--gold);
+  padding: 24px 32px;
+  background: var(--card-bg);
+  margin-top: 40px;
+}
+
+.contrib-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.contrib-quote cite {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Қызықты деректер карточкалары */
+.interesting-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.int-fact {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  background: var(--card-bg);
+  border-top: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.int-fact:hover {
+  border-top-color: var(--gold);
+}
+
+.int-fact-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  width: 44px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.int-fact-text {
+  font-size: 14px;
+  color: #3a3028;
+  line-height: 1.65;
+}
+
+.int-fact-text strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 4px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════════
+   ФУТЕР
+════════════════════════════════════════════ */
+
+footer {
+  background: var(--ink);
+  padding: 48px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+footer .footer-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--parchment);
+}
+
+footer .footer-note {
+  font-size: 12px;
+  color: var(--warm-gray);
+  letter-spacing: 1px;
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE (Мобильді нұсқа, ≤900px)
+════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  /* Hero — бір баған */
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image-col {
+    height: 360px;
+  }
+
+  .hero-text {
+    padding: 60px 32px;
+  }
+
+  /* Навигация — горизонталь скролл */
+  .nav-strip {
+    padding: 0 16px;
+    overflow-x: auto;
+  }
+
+  /* Секциялар — кіші padding */
+  .section,
+  .gallery-section,
+  .contribution-section {
+    padding: 64px 32px;
+  }
+
+  .works-inner,
+  .facts-inner {
+    padding: 0 32px;
+  }
+
+  /* Грид — бір баған */
+  .works-grid,
+  .facts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bio-grid,
+  .contribution-cols {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Фотогалерея */
+  .photo-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .photo-item {
+    height: 240px;
+  }
+
+  /* Футер */
+  footer {
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+}
